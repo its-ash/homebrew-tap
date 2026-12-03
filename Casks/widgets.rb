@@ -1,6 +1,6 @@
 cask "widgets" do
-  version "2.1.3"
-  sha256 "e266ad50f6d571314846c6d75b5189bec8f974b681dbd2de9fce32ef425fd214"
+  version "2.1.4"
+  sha256 "1bd269a96436ce75e389b60c2cb912201ed26bd756af7e1d22b14dec4791dede"
 
   url "https://github.com/its-ash/homebrew-tap/releases/download/widgets-v#{version}/Widgets-#{version}-macos.zip"
   name "Widgets"
@@ -12,12 +12,12 @@ cask "widgets" do
     regex(/^widgets-v(\d+(?:\.\d+)+)$/i)
   end
 
-  depends_on macos: ">= :sequoia"
+  depends_on macos: :sequoia
 
   app "Widgets.app"
 
-  postflight do
-    `xattr -cr /Applications/Widgets.app`
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-cr", "{{appdir}}/Widgets.app"]
   end
 
   zap trash: [
