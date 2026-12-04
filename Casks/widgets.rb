@@ -1,6 +1,6 @@
 cask "widgets" do
-  version "2.1.5"
-  sha256 "77c54ee0b28bf4a2f6e3170f3015afdaccef6fbf7274a53a86002aaccad05fe6"
+  version "2.1.6"
+  sha256 "7c74f049eb5187386d3d3716960f39508a6c8fb7fa1530f819e82d03812dbb9b"
 
   url "https://github.com/its-ash/homebrew-tap/releases/download/widgets-v#{version}/Widgets-#{version}-macos.zip"
   name "Widgets"
