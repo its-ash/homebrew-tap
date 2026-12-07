@@ -1,6 +1,6 @@
 cask "xsh" do
-  version "0.1.6"
-  sha256 "9955c50371e3b729f9f821c4f11cf8dccfae814c93b1f04ada4dc6788dd4bd6f"
+  version "0.1.8"
+  sha256 "e07bc0f12300085de60e033f75e8fd280e582c52bbdb04979bec2bc933771374"
 
   url "https://github.com/its-ash/xsh/releases/download/v#{version}/xsh-v#{version}-aarch64-apple-darwin.dmg"
   name "xsh"
@@ -13,13 +13,13 @@ cask "xsh" do
   end
 
   depends_on arch: :arm64
-  depends_on macos: ">= :sonoma"
+  depends_on macos: :sonoma
 
   app "xsh.app"
   binary "#{appdir}/xsh.app/Contents/MacOS/xsh"
 
-  postflight do
-    `xattr -cr /Applications/xsh.app`
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-cr", "{{appdir}}/xsh.app"]
   end
 
   zap trash: [
