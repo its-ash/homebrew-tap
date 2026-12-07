@@ -1,15 +1,15 @@
 cask "nodio" do
-  version "1.8.2"
-  sha256 "ffee9621fe4914498c19ed5bb2115dfd2550b473211427b3a83b769d5fbbd49c"
+  version "1.8.3"
+  sha256 "340f408bae49bc0e27ba28a369c3c418f2ab3c8478ca4fe85aac7235126cfae9"
 
-  url "https://github.com/its-ash/Nodio/releases/download/v#{version}/Nodio.dmg"
+  url "https://github.com/its-ash/homebrew-tap/releases/download/nodio-v#{version}/Nodio-#{version}-macos.dmg"
   name "Nodio"
   desc "Local voice-to-text dictation app"
   homepage "https://tap.itsash.in/nodio/"
 
   livecheck do
-    url :url
-    strategy :github_latest
+    url "https://github.com/its-ash/homebrew-tap/releases"
+    regex(/^nodio-v(\d+(?:\.\d+)+)$/i)
   end
 
   depends_on macos: :ventura
