@@ -1,6 +1,6 @@
 cask "nodio" do
-  version "1.8.1"
-  sha256 "c98a451f463dafac2c67176896c14f7875bca60376ef39ecf95fd1c4e71185db"
+  version "1.8.2"
+  sha256 "ffee9621fe4914498c19ed5bb2115dfd2550b473211427b3a83b769d5fbbd49c"
 
   url "https://github.com/its-ash/Nodio/releases/download/v#{version}/Nodio.dmg"
   name "Nodio"
