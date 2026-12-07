@@ -1,6 +1,6 @@
 cask "nodio" do
-  version "1.8.5"
-  sha256 "763dd2be1891417dc97dab1e5e7f5eb7cfc451f21ec2e03dc4852bc62fb01c59"
+  version "1.8.6"
+  sha256 "e645845ae59440bebad7bdab3c04af991b8a8338f62d7e4f799200c342328fef"
 
   url "https://github.com/its-ash/homebrew-tap/releases/download/nodio-v#{version}/Nodio-#{version}-macos.dmg"
   name "Nodio"
