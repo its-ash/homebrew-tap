@@ -1,6 +1,6 @@
 cask "xsh" do
-  version "0.1.9"
-  sha256 "8d70e52e2aad4893ba79b5d62b6b91b6e65ff62cbcbab16ea44b9f4d4c8c80dc"
+  version "0.1.10"
+  sha256 "29332d52215a1e4a57a9cbdeff314a3f310f3a7f0773ca43a88b8b7e60358735"
 
   url "https://github.com/its-ash/xsh/releases/download/v#{version}/xsh-v#{version}-aarch64-apple-darwin.dmg"
   name "xsh"
