@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recovra for Mac — Android Forensic Recovery over ADB</title>
+  <meta name="description" content="Native macOS SwiftUI app for read-only Android ADB recovery. Bundles universal ADB, verifies magic-byte file signatures, flags hidden or spoofed files, carves .thumbdata thumbnails, and follows su when available.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="Recovra for Mac">
+  <meta property="og:description" content="Read-only Android ADB forensic recovery, signature verification, and media aggregation for macOS.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tap.itsash.in/recovra/">
+  <link rel="canonical" href="https://tap.itsash.in/recovra/">
+  <link rel="icon" href="icon.png" type="image/png">
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --surface: #ffffff;
+      --text: #1d1d1f;
+      --text-2: #424245;
+      --text-3: #6e6e73;
+      --link: #0066cc;
+      --btn: #0071e3;
+      --btn-hover: #0077ed;
+      --border: rgba(0, 0, 0, 0.08);
+      --nav: rgba(251, 251, 253, 0.78);
+      --term: #161617;
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --mono: "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #000000;
+        --surface: #1c1c1e;
+        --text: #f5f5f7;
+        --text-2: #d2d2d7;
+        --text-3: #a1a1a6;
+        --link: #2997ff;
+        --btn: #2997ff;
+        --btn-hover: #47a6ff;
+        --border: rgba(255, 255, 255, 0.1);
+        --nav: rgba(22, 22, 23, 0.78);
+        --term: #111113;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 17px;
+      line-height: 1.5;
+      letter-spacing: -0.02em;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: var(--nav);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner { height: 48px; display: flex; align-items: center; justify-content: space-between; font-size: 13px; }
+    .nav-brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--text); }
+    .nav-links { display: flex; gap: 20px; }
+    .nav-links a { color: var(--text-2); }
+    .hero { text-align: center; padding: 78px 0 48px; }
+    .hero img { width: 108px; height: 108px; margin: 0 auto 20px; filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.24)); }
+    .hero h1 { font-family: var(--display); font-size: clamp(38px, 6vw, 60px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.06; }
+    .hero p { max-width: 620px; margin: 16px auto 28px; color: var(--text-3); font-size: 20px; }
+    .cta-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 11px 22px;
+      border-radius: 980px; font-size: 15px; font-weight: 500;
+      border: 1px solid transparent; cursor: pointer;
+    }
+    .btn-primary { background: var(--btn); color: #fff; }
+    .btn-primary:hover { background: var(--btn-hover); text-decoration: none; }
+    .btn-outline { border-color: var(--btn); color: var(--btn); background: transparent; }
+    .btn-outline:hover { background: var(--btn); color: #fff; text-decoration: none; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 28px 0 56px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 22px;
+    }
+    .card h3 { font-size: 17px; margin-bottom: 6px; }
+    .card p { font-size: 14.5px; color: var(--text-3); }
+    .terminal {
+      background: var(--term); color: #f5f5f7; border-radius: 16px;
+      overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.08);
+      max-width: 680px; margin: 0 auto 24px; text-align: left;
+    }
+    .term-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 16px; background: rgba(255, 255, 255, 0.04); font-size: 12px; color: #8e8e93;
+    }
+    .term-head button {
+      border: 1px solid rgba(255,255,255,0.16); background: transparent; color: #f5f5f7;
+      border-radius: 980px; padding: 4px 12px; font-size: 12px; cursor: pointer;
+    }
+    pre { padding: 16px; font-family: var(--mono); font-size: 13px; line-height: 1.65; overflow-x: auto; }
+    footer { border-top: 1px solid var(--border); padding: 28px 0; color: var(--text-3); font-size: 13px; text-align: center; margin-top: 48px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav-inner">
+      <a class="nav-brand" href="../">← Ash Tap</a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#install">Install</a>
+        <a href="https://github.com/its-ash/recovra" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <img src="icon.png" alt="Recovra icon">
+      <h1>Recovra</h1>
+      <p>Native macOS Android forensic recovery over ADB. Inspect true file signatures, uncover hidden or disguised media, carve thumbnails, and export clean reports.</p>
+      <div class="cta-row">
+        <a href="#install" class="btn btn-primary">Install via Homebrew</a>
+        <a id="dl-link" href="https://github.com/its-ash/recovra/releases/latest" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Direct Download</a>
+      </div>
+    </section>
+
+    <section id="features" class="grid">
+      <div class="card">
+        <h3>Bundled &amp; Active ADB</h3>
+        <p>Bundles universal macOS ADB inside the app. Detects any running system ADB server on port 5037 without disrupting it, or starts the bundled daemon automatically.</p>
+      </div>
+      <div class="card">
+        <h3>Fast, Forensic &amp; Root (su)</h3>
+        <p>Choose Fast header triage (auto-loading images under 500 KB), full Forensic SHA-256 acquisition, or automatic elevated su / root inspection when available.</p>
+      </div>
+      <div class="card">
+        <h3>Magic-Byte Verification</h3>
+        <p>Reads actual file headers rather than trusting filename extensions. Detects renamed or spoofed media, double extensions, dot-files, .nomedia folders, and .trashed-* items.</p>
+      </div>
+      <div class="card">
+        <h3>.thumbdata Carving</h3>
+        <p>Scans Android thumbnail cache blobs to carve embedded JPEGs of deleted photos and aggregates images, videos, thumbnails, audio, documents, and databases.</p>
+      </div>
+      <div class="card">
+        <h3>SHA-256 &amp; EXIF Forensics</h3>
+        <p>Strictly read-only on the phone. Hashes every acquired file, groups duplicates, extracts EXIF camera and GPS data, and logs a full audit trail.</p>
+      </div>
+      <div class="card">
+        <h3>Clean Reports &amp; Exports</h3>
+        <p>Export categorized folders with true extensions restored, RFC 4180 CSV manifests, and self-contained printable HTML forensic reports.</p>
+      </div>
+    </section>
+
+    <section id="install" style="text-align:center">
+      <h2 style="font-family:var(--display);font-size:28px;margin-bottom:14px">Install with Homebrew</h2>
+      <div class="terminal">
+        <div class="term-head">
+          <span>Terminal</span>
+          <button type="button" id="copy-btn">Copy</button>
+        </div>
+        <pre id="cmd-block">brew tap its-ash/tap
+brew trust its-ash/tap
+brew install --cask recovra
+xattr -cr /Applications/Recovra.app</pre>
+      </div>
+      <p style="font-size:13.5px;color:var(--text-3)">Requires macOS 15.0 Sequoia or later · Native Swift 6 &amp; SwiftUI.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">Built by <a href="https://itsash.in">Ashvini Jangid</a> · <a href="https://github.com/its-ash/recovra">Source on GitHub</a></div>
+  </footer>
+
+  <script>
+    document.getElementById("copy-btn").addEventListener("click", async () => {
+      const txt = document.getElementById("cmd-block").textContent;
+      try { await navigator.clipboard.writeText(txt); document.getElementById("copy-btn").textContent = "Copied"; } catch {}
+    });
+    fetch("https://api.github.com/repos/its-ash/recovra/releases/latest")
+      .then(r => r.ok ? r.json() : null)
+      .then(rel => {
+        const asset = rel && (rel.assets || []).find(a => a.name && a.name.endsWith(".zip"));
+        if (asset && asset.browser_download_url) document.getElementById("dl-link").href = asset.browser_download_url;
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>

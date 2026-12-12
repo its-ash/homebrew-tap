@@ -25,6 +25,10 @@ xattr -cr /Applications/Nodio.app
 # Install Cleaner + exempt from Gatekeeper
 brew install --cask cleaner
 xattr -cr /Applications/Cleaner.app
+
+# Install Recovra + exempt from Gatekeeper
+brew install --cask recovra
+xattr -cr /Applications/Recovra.app
 ```
 
 ## Available Casks
@@ -35,6 +39,7 @@ xattr -cr /Applications/Cleaner.app
 | [xsh](Casks/xsh.rb) | [tap.itsash.in/xsh](https://tap.itsash.in/xsh/) | AI-native terminal app and shell for macOS (Swift + Rust) |
 | [nodio](Casks/nodio.rb) | [tap.itsash.in/nodio](https://tap.itsash.in/nodio/) | On-device Whisper voice to text for Mac |
 | [cleaner](Casks/cleaner.rb) | [tap.itsash.in/cleaner](https://tap.itsash.in/cleaner/) | Find and delete build artifacts, dependency folders, and caches |
+| [recovra](Casks/recovra.rb) | [tap.itsash.in/recovra](https://tap.itsash.in/recovra/) | Read-only Android ADB forensic recovery, signature inspection, and media triage |
 
 ## Updating a Cask
 

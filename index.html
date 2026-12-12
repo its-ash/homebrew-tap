@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ash for Mac — Widgets, xsh, Nodio &amp; Cleaner</title>
-  <meta name="description" content="Thoughtful native Mac apps built in Swift and Rust. Install Widgets, xsh, Nodio, and Cleaner in one command with Homebrew.">
+  <title>Ash for Mac — Widgets, xsh, Nodio, Cleaner &amp; Recovra</title>
+  <meta name="description" content="Thoughtful native Mac apps built in Swift and Rust. Install Widgets, xsh, Nodio, Cleaner, and Recovra in one command with Homebrew.">
   <meta name="color-scheme" content="light dark">
-  <meta property="og:title" content="Ash for Mac — Widgets, xsh, Nodio &amp; Cleaner">
-  <meta property="og:description" content="Four native Mac utilities crafted for speed, clarity, and privacy. One Homebrew command away.">
+  <meta property="og:title" content="Ash for Mac — Widgets, xsh, Nodio, Cleaner &amp; Recovra">
+  <meta property="og:description" content="Five native Mac utilities crafted for speed, clarity, and privacy. One Homebrew command away.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tap.itsash.in/">
   <link rel="canonical" href="https://tap.itsash.in/">
@@ -809,6 +809,7 @@
           <li><a href="./xsh/">xsh</a></li>
           <li><a href="./nodio/">Nodio</a></li>
           <li><a href="./cleaner/">Cleaner</a></li>
+          <li><a href="./recovra/">Recovra</a></li>
           <li><a href="#install">Install</a></li>
           <li><a href="https://github.com/its-ash/homebrew-tap" target="_blank" rel="noopener noreferrer">GitHub</a></li>
         </ul>
@@ -821,7 +822,7 @@
       <div class="wrap">
         <p class="hero__eyebrow">Homebrew Tap for macOS</p>
         <h1 id="hero-title">Thoughtful Mac apps.<br>Built to feel native.</h1>
-        <p class="hero__sub">Four focused utilities crafted in Swift and Rust for Apple Silicon. Install and update any of them with a single command.</p>
+        <p class="hero__sub">Five focused utilities crafted in Swift and Rust for Apple Silicon. Install and update any of them with a single command.</p>
         <div class="hero__actions">
           <a href="#apps" class="pill-btn pill-btn--primary">Explore apps</a>
           <a href="#install" class="chevron-link">Quick install <span aria-hidden="true">›</span></a>
@@ -846,6 +847,10 @@
           <a class="dock-item" href="#card-cleaner">
             <img src="./cleaner/icon.png" alt="Cleaner" width="68" height="68">
             <span>Cleaner</span>
+          </a>
+          <a class="dock-item" href="#card-recovra">
+            <img src="./recovra/icon.png" alt="Recovra" width="68" height="68">
+            <span>Recovra</span>
           </a>
         </div>
       </div>
@@ -1024,6 +1029,29 @@ history::fuzzy ... <span class="xs-ok">ok</span>
               </div>
             </div>
           </article>
+
+          <!-- Recovra -->
+          <article class="product-tile product-tile--light" id="card-recovra">
+            <div>
+              <span class="p-badge">Android Forensics</span>
+              <h2 class="p-title">Recovra</h2>
+              <p class="p-tagline">Recover. Verify. Aggregate.</p>
+              <p class="p-desc">Read-only Android ADB forensic recovery with bundled ADB, Fast / Forensic / Root (su) modes, magic-byte spoof detection, .thumbdata carving, and SHA-256 reports.</p>
+              <div class="p-links">
+                <a href="./recovra/" class="pill-btn pill-btn--primary pill-btn--sm">Learn more</a>
+                <button type="button" class="pill-btn pill-btn--outline pill-btn--sm" data-install="recovra">Install</button>
+              </div>
+              <p class="p-meta">macOS 15.0 Sequoia or later · Swift 6 &amp; SwiftUI</p>
+            </div>
+            <div class="p-stage">
+              <img class="p-icon-stage" src="./recovra/icon.png" alt="Recovra app icon" width="118" height="118">
+              <div class="stage-chips">
+                <span class="stage-chip">Bundled ADB</span>
+                <span class="stage-chip">Magic-Byte Check</span>
+                <span class="stage-chip">Fast · Forensic · su</span>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -1060,7 +1088,8 @@ history::fuzzy ... <span class="xs-ok">ok</span>
           <button type="button" role="tab" aria-selected="false" data-tab="xsh">xsh</button>
           <button type="button" role="tab" aria-selected="false" data-tab="nodio">Nodio</button>
           <button type="button" role="tab" aria-selected="false" data-tab="cleaner">Cleaner</button>
-          <button type="button" role="tab" aria-selected="false" data-tab="all">All four</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="recovra">Recovra</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="all">All five</button>
         </div>
 
         <div class="terminal">
@@ -1084,6 +1113,7 @@ history::fuzzy ... <span class="xs-ok">ok</span>
         <a href="./xsh/">xsh</a>
         <a href="./nodio/">Nodio</a>
         <a href="./cleaner/">Cleaner</a>
+        <a href="./recovra/">Recovra</a>
         <a href="https://github.com/its-ash/homebrew-tap" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://itsash.in" target="_blank" rel="noopener noreferrer">itsash.in</a>
       </div>
@@ -1146,14 +1176,14 @@ history::fuzzy ... <span class="xs-ok">ok</span>
       nodio: {
         name: "Nodio",
         page: "./nodio/",
-        download: "https://github.com/its-ash/Nodio/releases/latest",
+        download: "https://github.com/its-ash/homebrew-tap/releases",
         cmds: [
           { c: "Add the tap (once)", v: "brew tap its-ash/tap" },
           { c: "Trust the tap (once, for unsigned casks)", v: "brew trust its-ash/tap" },
           { c: "Install Nodio", v: "brew install --cask nodio" },
           { c: "Exempt from macOS Gatekeeper", v: "xattr -cr /Applications/Nodio.app" },
         ],
-        note: "On first launch, grant Microphone and Accessibility permissions in System Settings to start dictating with Fn."
+        note: "On first launch, grant Microphone and Accessibility permissions in System Settings to start dictating with Fn. Built-in auto-updates keep Nodio current."
       },
       cleaner: {
         name: "Cleaner",
@@ -1167,17 +1197,29 @@ history::fuzzy ... <span class="xs-ok">ok</span>
         ],
         note: "Open Cleaner from Applications, add your project folders in Settings, then press ⌘R to scan."
       },
+      recovra: {
+        name: "Recovra",
+        page: "./recovra/",
+        download: "https://github.com/its-ash/recovra/releases/latest",
+        cmds: [
+          { c: "Add the tap (once)", v: "brew tap its-ash/tap" },
+          { c: "Trust the tap (once, for unsigned casks)", v: "brew trust its-ash/tap" },
+          { c: "Install Recovra", v: "brew install --cask recovra" },
+          { c: "Exempt from macOS Gatekeeper", v: "xattr -cr /Applications/Recovra.app" },
+        ],
+        note: "Connect your Android device with USB Debugging enabled, open Recovra, pick Fast, Forensic, or Root (su), and click Start Scan."
+      },
       all: {
-        name: "All four apps",
+        name: "All five apps",
         page: "#apps",
         download: "https://github.com/its-ash/homebrew-tap/releases",
         cmds: [
           { c: "Add the tap (once)", v: "brew tap its-ash/tap" },
           { c: "Trust the tap (once, for unsigned casks)", v: "brew trust its-ash/tap" },
-          { c: "Install Widgets, xsh, Nodio, and Cleaner", v: "brew install --cask widgets xsh nodio cleaner" },
-          { c: "Exempt from macOS Gatekeeper", v: "xattr -cr /Applications/Widgets.app /Applications/xsh.app /Applications/Nodio.app /Applications/Cleaner.app" },
+          { c: "Install Widgets, xsh, Nodio, Cleaner, and Recovra", v: "brew install --cask widgets xsh nodio cleaner recovra" },
+          { c: "Exempt from macOS Gatekeeper", v: "xattr -cr /Applications/Widgets.app /Applications/xsh.app /Applications/Nodio.app /Applications/Cleaner.app /Applications/Recovra.app" },
         ],
-        note: "The xattr command clears macOS Gatekeeper quarantine flags so all four unsigned apps open immediately."
+        note: "The xattr command clears macOS Gatekeeper quarantine flags so all five unsigned apps open immediately."
       }
     };
 
@@ -1259,13 +1301,18 @@ history::fuzzy ... <span class="xs-ok">ok</span>
     overlay.addEventListener("click", e => { if (e.target === overlay) closeModal(); });
     document.addEventListener("keydown", e => { if (e.key === "Escape" && overlay.getAttribute("aria-hidden") === "false") closeModal(); });
 
-    // Dynamically update latest Widgets and xsh download links
-    fetch("https://api.github.com/repos/its-ash/homebrew-tap/releases")
+    // Dynamically update latest Widgets, Nodio, and xsh download links
+    fetch("https://api.github.com/repos/its-ash/homebrew-tap/releases?per_page=30")
       .then(r => r.ok ? r.json() : [])
       .then(list => {
-        const rel = Array.isArray(list) ? list.find(x => x.tag_name && x.tag_name.startsWith("widgets-v")) : null;
-        const asset = rel && (rel.assets || []).find(a => a.name && a.name.endsWith(".zip"));
-        if (asset && asset.browser_download_url) APPS.widgets.download = asset.browser_download_url;
+        if (!Array.isArray(list)) return;
+        const widgetsRel = list.find(x => x.tag_name && x.tag_name.startsWith("widgets-v"));
+        const widgetsAsset = widgetsRel && (widgetsRel.assets || []).find(a => a.name && a.name.endsWith(".zip"));
+        if (widgetsAsset && widgetsAsset.browser_download_url) APPS.widgets.download = widgetsAsset.browser_download_url;
+
+        const nodioRel = list.find(x => x.tag_name && x.tag_name.startsWith("nodio-v"));
+        const nodioAsset = nodioRel && (nodioRel.assets || []).find(a => a.name && (a.name.endsWith(".dmg") || a.name.endsWith(".zip")));
+        if (nodioAsset && nodioAsset.browser_download_url) APPS.nodio.download = nodioAsset.browser_download_url;
       })
       .catch(() => {});
 
