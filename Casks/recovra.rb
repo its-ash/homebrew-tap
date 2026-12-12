@@ -1,6 +1,6 @@
 cask "recovra" do
   version "0.1.0"
-  sha256 :no_check
+  sha256 "e9119f4bf444a5e6e7311c9858a972d81f642f917ea66daf68ba63a980fae4b2"
 
   url "https://github.com/its-ash/recovra/releases/download/v#{version}/Recovra-#{version}-macos.zip"
   name "Recovra"
