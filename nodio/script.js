@@ -40,4 +40,20 @@
       }
     });
   });
+
+  // Resolve direct Nodio DMG link from public homebrew-tap releases.
+  const dlLinks = document.querySelectorAll('[data-download-link]');
+  if (dlLinks.length) {
+    fetch('https://api.github.com/repos/its-ash/homebrew-tap/releases?per_page=30')
+      .then((r) => (r.ok ? r.json() : []))
+      .then((list) => {
+        if (!Array.isArray(list)) return;
+        const rel = list.find((x) => x.tag_name && x.tag_name.startsWith('nodio-v'));
+        const asset = rel && (rel.assets || []).find((a) => a.name && (a.name.endsWith('.dmg') || a.name.endsWith('.zip')));
+        if (asset && asset.browser_download_url) {
+          dlLinks.forEach((a) => a.setAttribute('href', asset.browser_download_url));
+        }
+      })
+      .catch(() => {});
+  }
 })();
