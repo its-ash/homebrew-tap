@@ -4,7 +4,7 @@ cask "faceshift" do
 
   url "https://github.com/its-ash/faceshift/releases/download/v#{version}/FaceShift-#{version}-macos.zip"
   name "FaceShift"
-  desc "On-device real-time webcam and multi-face video face swapping with Metal, Syphon and CoreML"
+  desc "On-device live webcam and multi-face video face swapping with Metal and CoreML"
   homepage "https://tap.itsash.in/faceshift/"
 
   livecheck do
