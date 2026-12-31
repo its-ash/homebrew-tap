@@ -29,7 +29,17 @@ xattr -cr /Applications/Cleaner.app
 # Install Recovra + exempt from Gatekeeper
 brew install --cask recovra
 xattr -cr /Applications/Recovra.app
+
+# Install FaceShift (app + faceshift-cli) + exempt from Gatekeeper
+brew install --cask faceshift
+xattr -cr /Applications/FaceShift.app
 ```
+
+### FaceShift in Chrome, Meet, Zoom &amp; Teams
+
+1. Open **FaceShift**, pick a source face photo, and click **Start Camera** (keep **Syphon** enabled).
+2. In **OBS Studio**, add a **Syphon Client** source and select **FaceShift Live**.
+3. Click **Start Virtual Camera** in OBS Studio, then choose **OBS Virtual Camera** in Chrome, Meet, Zoom, or Teams.
 
 ## Available Casks
 
@@ -40,6 +50,7 @@ xattr -cr /Applications/Recovra.app
 | [nodio](Casks/nodio.rb) | [tap.itsash.in/nodio](https://tap.itsash.in/nodio/) | On-device Whisper voice to text for Mac |
 | [cleaner](Casks/cleaner.rb) | [tap.itsash.in/cleaner](https://tap.itsash.in/cleaner/) | Find and delete build artifacts, dependency folders, and caches |
 | [recovra](Casks/recovra.rb) | [tap.itsash.in/recovra](https://tap.itsash.in/recovra/) | Read-only Android ADB forensic recovery, signature inspection, and media triage |
+| [faceshift](Casks/faceshift.rb) | [tap.itsash.in/faceshift](https://tap.itsash.in/faceshift/) | On-device real-time webcam &amp; multi-face video face swapping with Metal, Syphon, and CoreML |
 
 ## Updating a Cask
 

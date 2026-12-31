@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FaceShift for Mac — Real-Time &amp; Multi-Face Video Face Swapping</title>
+  <meta name="description" content="Native macOS SwiftUI, Metal, Syphon, and Rust ONNX Runtime (CoreML) app for real-time webcam and multi-face video face swapping. 100% on-device with zero cloud uploads.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="FaceShift for Mac">
+  <meta property="og:description" content="Real-time webcam and multi-face video face swapping on Apple Silicon with Metal, Syphon for OBS/Chrome/Zoom, and CoreML ONNX Runtime.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tap.itsash.in/faceshift/">
+  <link rel="canonical" href="https://tap.itsash.in/faceshift/">
+  <link rel="icon" href="icon.png" type="image/png">
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --surface: #ffffff;
+      --text: #1d1d1f;
+      --text-2: #424245;
+      --text-3: #6e6e73;
+      --link: #0066cc;
+      --btn: #0071e3;
+      --btn-hover: #0077ed;
+      --border: rgba(0, 0, 0, 0.08);
+      --nav: rgba(251, 251, 253, 0.78);
+      --term: #161617;
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --mono: "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #000000;
+        --surface: #1c1c1e;
+        --text: #f5f5f7;
+        --text-2: #d2d2d7;
+        --text-3: #a1a1a6;
+        --link: #2997ff;
+        --btn: #2997ff;
+        --btn-hover: #47a6ff;
+        --border: rgba(255, 255, 255, 0.1);
+        --nav: rgba(22, 22, 23, 0.78);
+        --term: #111113;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 17px;
+      line-height: 1.5;
+      letter-spacing: -0.02em;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: var(--nav);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner { height: 48px; display: flex; align-items: center; justify-content: space-between; font-size: 13px; }
+    .nav-brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--text); }
+    .nav-links { display: flex; gap: 20px; }
+    .nav-links a { color: var(--text-2); }
+    .hero { text-align: center; padding: 78px 0 48px; }
+    .hero img { width: 108px; height: 108px; margin: 0 auto 20px; filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.24)); }
+    .hero h1 { font-family: var(--display); font-size: clamp(38px, 6vw, 60px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.06; }
+    .hero p { max-width: 640px; margin: 16px auto 28px; color: var(--text-3); font-size: 20px; }
+    .cta-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 11px 22px;
+      border-radius: 980px; font-size: 15px; font-weight: 500;
+      border: 1px solid transparent; cursor: pointer;
+    }
+    .btn-primary { background: var(--btn); color: #fff; }
+    .btn-primary:hover { background: var(--btn-hover); text-decoration: none; }
+    .btn-outline { border-color: var(--btn); color: var(--btn); background: transparent; }
+    .btn-outline:hover { background: var(--btn); color: #fff; text-decoration: none; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 28px 0 56px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 22px;
+    }
+    .card h3 { font-size: 17px; margin-bottom: 6px; }
+    .card p { font-size: 14.5px; color: var(--text-3); }
+    .terminal {
+      background: var(--term); color: #f5f5f7; border-radius: 16px;
+      overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.08);
+      max-width: 680px; margin: 0 auto 24px; text-align: left;
+    }
+    .term-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 16px; background: rgba(255, 255, 255, 0.04); font-size: 12px; color: #8e8e93;
+    }
+    .term-head button {
+      border: 1px solid rgba(255,255,255,0.16); background: transparent; color: #f5f5f7;
+      border-radius: 980px; padding: 4px 12px; font-size: 12px; cursor: pointer;
+    }
+    pre { padding: 16px; font-family: var(--mono); font-size: 13px; line-height: 1.65; overflow-x: auto; }
+    .steps {
+      max-width: 680px; margin: 0 auto 48px; text-align: left;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 22px 26px;
+    }
+    .steps h3 { font-size: 17px; margin-bottom: 10px; }
+    .steps ol { padding-left: 20px; color: var(--text-2); font-size: 15px; display: grid; gap: 6px; }
+    footer { border-top: 1px solid var(--border); padding: 28px 0; color: var(--text-3); font-size: 13px; text-align: center; margin-top: 48px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav-inner">
+      <a class="nav-brand" href="../">← Ash Tap</a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#meetings">Meetings (OBS)</a>
+        <a href="#install">Install</a>
+        <a href="https://github.com/its-ash/faceshift" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <img src="icon.png" alt="FaceShift icon">
+      <h1>FaceShift</h1>
+      <p>Native macOS real-time webcam and multi-face video face swapping. Powered by SwiftUI, Metal, Syphon, and an in-process Rust ONNX Runtime (CoreML) engine.</p>
+      <div class="cta-row">
+        <a href="#install" class="btn btn-primary">Install via Homebrew</a>
+        <a id="dl-link" href="https://github.com/its-ash/faceshift/releases/latest" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Direct Download</a>
+      </div>
+    </section>
+
+    <section id="features" class="grid">
+      <div class="card">
+        <h3>Real-Time Webcam Studio</h3>
+        <p>Zero-copy Metal preview, velocity-predicted tracking with One-Euro anti-jitter smoothing, motion-blur coasting, before/after split view, and live H.264 MP4 recording.</p>
+      </div>
+      <div class="card">
+        <h3>Syphon GPU Output</h3>
+        <p>Publishes swapped frames directly from Metal to OBS Studio's built-in Syphon Client at full framerate — even when FaceShift is minimized or behind other windows.</p>
+      </div>
+      <div class="card">
+        <h3>Multi-Face Video Picker</h3>
+        <p>Automatically scans and clusters every person in your video. When multiple faces appear, FaceShift asks which person(s) to swap and lets you preview each face on the timeline.</p>
+      </div>
+      <div class="card">
+        <h3>Hardware Video Export</h3>
+        <p>AVAssetReader &amp; AVAssetWriter pipeline with upright portrait/rotated video handling, exact PTS preservation, untouched pass-through audio, and FFmpeg fallback for MKV/WebM.</p>
+      </div>
+      <div class="card">
+        <h3>100% On-Device CoreML</h3>
+        <p>First-run SHA-256 verified ONNX model pack (SCRFD, ArcFace, InSwapper, optional XSeg occlusion &amp; GPEN/GFPGAN enhancers). No Python runtime, no cloud uploads.</p>
+      </div>
+      <div class="card">
+        <h3>CLI Included</h3>
+        <p>Ships with <code>faceshift-cli</code> for model management, image swapping, interactive multi-face video swapping, and per-frame CoreML latency benchmarks.</p>
+      </div>
+    </section>
+
+    <section id="meetings">
+      <div class="steps">
+        <h3>Use Live Feed in Chrome, Google Meet, Zoom &amp; Teams</h3>
+        <ol>
+          <li>Open <strong>FaceShift</strong>, drop or pick a source face photo, and click <strong>Start Camera</strong> (keep <strong>Syphon</strong> enabled).</li>
+          <li>In <strong>OBS Studio</strong>, add a <strong>Syphon Client</strong> source and choose <strong>FaceShift Live</strong>.</li>
+          <li>Click <strong>Start Virtual Camera</strong> in OBS Studio.</li>
+          <li>Select <strong>OBS Virtual Camera</strong> in Chrome, Google Meet, Zoom, Teams, or Discord.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="install" style="text-align:center">
+      <h2 style="font-family:var(--display);font-size:28px;margin-bottom:14px">Install with Homebrew</h2>
+      <div class="terminal">
+        <div class="term-head">
+          <span>Terminal</span>
+          <button type="button" id="copy-btn">Copy</button>
+        </div>
+        <pre id="cmd-block">brew tap its-ash/tap
+brew trust its-ash/tap
+brew install --cask faceshift
+xattr -cr /Applications/FaceShift.app</pre>
+      </div>
+      <p style="font-size:13.5px;color:var(--text-3)">Requires macOS 14.0 Sonoma or later · Apple Silicon · Native SwiftUI, Metal, Syphon &amp; Rust.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">Built by <a href="https://itsash.in">Ashvini Jangid</a> · <a href="https://github.com/its-ash/faceshift">Source on GitHub</a></div>
+  </footer>
+
+  <script>
+    document.getElementById("copy-btn").addEventListener("click", async () => {
+      const txt = document.getElementById("cmd-block").textContent;
+      try { await navigator.clipboard.writeText(txt); document.getElementById("copy-btn").textContent = "Copied"; } catch {}
+    });
+    fetch("https://api.github.com/repos/its-ash/faceshift/releases/latest")
+      .then(r => r.ok ? r.json() : null)
+      .then(rel => {
+        const asset = rel && (rel.assets || []).find(a => a.name && a.name.endsWith(".zip"));
+        if (asset && asset.browser_download_url) document.getElementById("dl-link").href = asset.browser_download_url;
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>

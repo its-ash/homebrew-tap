@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ash for Mac — Widgets, xsh, Nodio, Cleaner &amp; Recovra</title>
-  <meta name="description" content="Thoughtful native Mac apps built in Swift and Rust. Install Widgets, xsh, Nodio, Cleaner, and Recovra in one command with Homebrew.">
+  <title>Ash for Mac — Widgets, xsh, Nodio, Cleaner, Recovra &amp; FaceShift</title>
+  <meta name="description" content="Thoughtful native Mac apps built in Swift and Rust. Install Widgets, xsh, Nodio, Cleaner, Recovra, and FaceShift in one command with Homebrew.">
   <meta name="color-scheme" content="light dark">
-  <meta property="og:title" content="Ash for Mac — Widgets, xsh, Nodio, Cleaner &amp; Recovra">
+  <meta property="og:title" content="Ash for Mac — Widgets, xsh, Nodio, Cleaner, Recovra &amp; FaceShift">
   <meta property="og:description" content="Five native Mac utilities crafted for speed, clarity, and privacy. One Homebrew command away.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tap.itsash.in/">
@@ -810,6 +810,7 @@
           <li><a href="./nodio/">Nodio</a></li>
           <li><a href="./cleaner/">Cleaner</a></li>
           <li><a href="./recovra/">Recovra</a></li>
+          <li><a href="./faceshift/">FaceShift</a></li>
           <li><a href="#install">Install</a></li>
           <li><a href="https://github.com/its-ash/homebrew-tap" target="_blank" rel="noopener noreferrer">GitHub</a></li>
         </ul>
@@ -822,7 +823,7 @@
       <div class="wrap">
         <p class="hero__eyebrow">Homebrew Tap for macOS</p>
         <h1 id="hero-title">Thoughtful Mac apps.<br>Built to feel native.</h1>
-        <p class="hero__sub">Five focused utilities crafted in Swift and Rust for Apple Silicon. Install and update any of them with a single command.</p>
+        <p class="hero__sub">Six focused utilities crafted in Swift and Rust for Apple Silicon. Install and update any of them with a single command.</p>
         <div class="hero__actions">
           <a href="#apps" class="pill-btn pill-btn--primary">Explore apps</a>
           <a href="#install" class="chevron-link">Quick install <span aria-hidden="true">›</span></a>
@@ -851,6 +852,10 @@
           <a class="dock-item" href="#card-recovra">
             <img src="./recovra/icon.png" alt="Recovra" width="68" height="68">
             <span>Recovra</span>
+          </a>
+          <a class="dock-item" href="#card-faceshift">
+            <img src="./faceshift/icon.png" alt="FaceShift" width="68" height="68">
+            <span>FaceShift</span>
           </a>
         </div>
       </div>
@@ -1052,6 +1057,29 @@ history::fuzzy ... <span class="xs-ok">ok</span>
               </div>
             </div>
           </article>
+
+          <!-- FaceShift -->
+          <article class="product-tile product-tile--dark" id="card-faceshift">
+            <div>
+              <span class="p-badge">Real-Time &amp; Video AI</span>
+              <h2 class="p-title">FaceShift</h2>
+              <p class="p-tagline">Live camera. Multi-face video. 100% local.</p>
+              <p class="p-desc">Real-time webcam face swapping with Metal, Syphon output for OBS/Chrome/Zoom, velocity-predicted smoothing, and multi-face video person clustering powered by Rust ONNX Runtime (CoreML).</p>
+              <div class="p-links">
+                <a href="./faceshift/" class="pill-btn pill-btn--primary pill-btn--sm">Learn more</a>
+                <button type="button" class="pill-btn pill-btn--outline pill-btn--sm" data-install="faceshift">Install</button>
+              </div>
+              <p class="p-meta">macOS 14.0 Sonoma or later · SwiftUI, Metal, Syphon &amp; Rust</p>
+            </div>
+            <div class="p-stage">
+              <img class="p-icon-stage" src="./faceshift/icon.png" alt="FaceShift app icon" width="118" height="118">
+              <div class="stage-chips">
+                <span class="stage-chip">Live Syphon + OBS</span>
+                <span class="stage-chip">Multi-Face Video Picker</span>
+                <span class="stage-chip">CoreML ONNX</span>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -1089,7 +1117,8 @@ history::fuzzy ... <span class="xs-ok">ok</span>
           <button type="button" role="tab" aria-selected="false" data-tab="nodio">Nodio</button>
           <button type="button" role="tab" aria-selected="false" data-tab="cleaner">Cleaner</button>
           <button type="button" role="tab" aria-selected="false" data-tab="recovra">Recovra</button>
-          <button type="button" role="tab" aria-selected="false" data-tab="all">All five</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="faceshift">FaceShift</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="all">All six</button>
         </div>
 
         <div class="terminal">
@@ -1114,6 +1143,7 @@ history::fuzzy ... <span class="xs-ok">ok</span>
         <a href="./nodio/">Nodio</a>
         <a href="./cleaner/">Cleaner</a>
         <a href="./recovra/">Recovra</a>
+        <a href="./faceshift/">FaceShift</a>
         <a href="https://github.com/its-ash/homebrew-tap" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://itsash.in" target="_blank" rel="noopener noreferrer">itsash.in</a>
       </div>
@@ -1209,17 +1239,29 @@ history::fuzzy ... <span class="xs-ok">ok</span>
         ],
         note: "Connect your Android device with USB Debugging enabled, open Recovra, pick Fast, Forensic, or Root (su), and click Start Scan."
       },
+      faceshift: {
+        name: "FaceShift",
+        page: "./faceshift/",
+        download: "https://github.com/its-ash/faceshift/releases/latest",
+        cmds: [
+          { c: "Add the tap (once)", v: "brew tap its-ash/tap" },
+          { c: "Trust the tap (once, for unsigned casks)", v: "brew trust its-ash/tap" },
+          { c: "Install FaceShift (app + faceshift-cli)", v: "brew install --cask faceshift" },
+          { c: "Exempt from macOS Gatekeeper", v: "xattr -cr /Applications/FaceShift.app" },
+        ],
+        note: "Open FaceShift to download the verified CoreML ONNX pack. Use Live Camera + Syphon -> OBS Virtual Camera for Chrome/Meet/Zoom, or drop a video to select and swap faces."
+      },
       all: {
-        name: "All five apps",
+        name: "All six apps",
         page: "#apps",
         download: "https://github.com/its-ash/homebrew-tap/releases",
         cmds: [
           { c: "Add the tap (once)", v: "brew tap its-ash/tap" },
           { c: "Trust the tap (once, for unsigned casks)", v: "brew trust its-ash/tap" },
-          { c: "Install Widgets, xsh, Nodio, Cleaner, and Recovra", v: "brew install --cask widgets xsh nodio cleaner recovra" },
-          { c: "Exempt from macOS Gatekeeper", v: "xattr -cr /Applications/Widgets.app /Applications/xsh.app /Applications/Nodio.app /Applications/Cleaner.app /Applications/Recovra.app" },
+          { c: "Install Widgets, xsh, Nodio, Cleaner, Recovra, and FaceShift", v: "brew install --cask widgets xsh nodio cleaner recovra faceshift" },
+          { c: "Exempt from macOS Gatekeeper", v: "xattr -cr /Applications/Widgets.app /Applications/xsh.app /Applications/Nodio.app /Applications/Cleaner.app /Applications/Recovra.app /Applications/FaceShift.app" },
         ],
-        note: "The xattr command clears macOS Gatekeeper quarantine flags so all five unsigned apps open immediately."
+        note: "The xattr command clears macOS Gatekeeper quarantine flags so all six unsigned apps open immediately."
       }
     };
 

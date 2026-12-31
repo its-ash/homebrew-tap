@@ -3,7 +3,7 @@ set -euo pipefail
 
 if [[ $# -lt 2 ]]; then
   echo "Usage: $0 <app> <version> [local_asset]"
-  echo "  app: nodio, widgets, cleaner, xsh, or recovra"
+  echo "  app: nodio, widgets, cleaner, xsh, recovra, or faceshift"
   exit 1
 fi
 
@@ -47,8 +47,15 @@ case "$APP" in
     DOWNLOAD_URL="https://github.com/${REPO}/releases/download/v${VERSION}/${ZIP_NAME}"
     AUDIT_NAME="recovra"
     ;;
+  faceshift)
+    REPO="its-ash/faceshift"
+    CASK_FILE="Casks/faceshift.rb"
+    ZIP_NAME="FaceShift-${VERSION}-macos.zip"
+    DOWNLOAD_URL="https://github.com/${REPO}/releases/download/v${VERSION}/${ZIP_NAME}"
+    AUDIT_NAME="faceshift"
+    ;;
   *)
-    echo "Unknown app: $APP. Use 'nodio', 'widgets', 'cleaner', 'xsh', or 'recovra'" >&2
+    echo "Unknown app: $APP. Use 'nodio', 'widgets', 'cleaner', 'xsh', 'recovra', or 'faceshift'" >&2
     exit 1
     ;;
 esac
