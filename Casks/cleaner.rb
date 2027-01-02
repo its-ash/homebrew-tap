@@ -1,6 +1,6 @@
 cask "cleaner" do
-  version "0.2.3"
-  sha256 "6d089fa20fceb31ad056117958801f491b403dc41aa7afb87df217c3d2e730b0"
+  version "0.2.4"
+  sha256 "786c7854fb6709c50c7d244f6bca6fa331906c76b98b74beea4b2bf0f373e6a1"
 
   url "https://github.com/its-ash/cleaner/releases/download/v#{version}/Cleaner-#{version}-macos.zip"
   name "Cleaner"
